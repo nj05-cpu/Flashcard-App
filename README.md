@@ -1,6 +1,6 @@
 # Flashcard Quiz App
 
-A simple and interactive flashcard web application built with **Flask** and **HTML/CSS/JavaScript**.  
+A simple and interactive flashcard web application built with **Flask(python)** and **HTML/CSS/JavaScript**.  
 Users can create flashcards by subject, view them, and quiz themselves with a clean card-flipping animation.
 
 ## Features
