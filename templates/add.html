@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Flashcards{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Add FlashCards></h2>
+<form method="POST">
+    Front: <input name="front"><br>
+    Back: <input name="back"><br>
+    Subject: <input name="subject"><br>
+    <button><input type="submit" value="Add"></button>
+</form>
+<a href="/">Back</a>
+
+</body>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Flashcards{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Cards {% if current_subject %}in "{{ current_subject }}"{% endif %}</h2>
+
+<form method="get" action="{{ url_for('view_flashcard') }}">
+  <label>Filter by subject:</label>
+  <select name="subject" onchange="this.form.submit()">
+    <option value="">All</option>
+    {% for s in subjects %}
+      <option value="{{ s }}" {% if current_subject == s %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+<ul>
+  {% for c in flashcards %}
+    <li>
+      <b>Q:</b> {{ c.front }} — <b>A:</b> {{ c.back }}
+      <small>(Subject: {{ c.subject }})</small>
+      <form action="{{ url_for('delete_card', card_id=c.id) }}" method="post" style="display:inline;">
+        <button type="submit" onclick="return confirm('Delete this card?')">Delete</button>
+      </form>
+    </li>
+  {% else %}
+    <li>No cards{% if current_subject %} in this subject{% endif %}.</li>
+  {% endfor %}
+</ul>
+
+<p>
+  <a href="{{ url_for('quiz') }}{% if current_subject %}?subject={{ current_subject|urlencode }}{% endif %}">Start Quiz</a> |
+  <a href="{{ url_for('add_flashcard') }}">Add Card</a> |
+  <a href="{{ url_for('home') }}">Home</a>
+</p>
+</body>

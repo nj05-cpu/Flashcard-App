@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Flashcards{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Quiz{% if current_subject %} – {{ current_subject }}{% endif %}</h2>
+
+
+{% if card %}
+
+ <div class="flashcard" onclick="this.classList.toggle('flipped')">
+  <div class="flashcard-inner">
+    <div class="flashcard-front">
+      <b>Question: </b> {{ card.front }}
+    </div>
+    <div class="flashcard-back">
+      <b>Answer: </b> {{ card.back }}
+    </div>
+  </div>
+</div>
+
+<a href="{{ url_for('quiz') }}{% if current_subject %}?subject={{ current_subject|urlencode }}{% endif %}">
+  <button type="button">Next</button>
+</a>
+<p><a href="{{ url_for('view_flashcard', subject=current_subject) }}">Back to home</a></p>
+
+
+{% else %}
+  <p>No cards{% if current_subject %} in this subject{% endif %}.</p>
+{% endif %}
+</body>
